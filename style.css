@@ -1,0 +1,43 @@
+:root {
+  color-scheme: dark;
+  --background: #0c1118;
+  --panel: #141e27;
+  --border: #2b3a43;
+  --ink: #f3f6f7;
+  --muted: #aebdc5;
+  --accent: #bdf46c;
+  font: 16px/1.6 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--background); color: var(--ink); margin: 0; }
+html[lang="en"] body [lang="it"], html[lang="it"] body [lang="en"] { display: none; }
+main { width: min(940px, 100%); margin: auto; padding: 0 clamp(20px, 5vw, 56px); }
+header, footer { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+header { border-bottom: 1px solid var(--border); }
+a { color: var(--accent); text-underline-offset: .22em; overflow-wrap: anywhere; }
+.brand { color: var(--ink); font-weight: 700; text-decoration: none; }
+.language { display: flex; gap: .45rem; }
+.language a { padding: .3em .7em; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+.language a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--background); }
+.hero { display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; padding: clamp(30px, 8vw, 85px) 0; gap: 20px; }
+h1, h2 { line-height: 1.1; margin: 0 0 .45em; }
+h1 { font-size: clamp(2.15rem, 7vw, 4.7rem); letter-spacing: -.05em; }
+h2 { font-size: 1.25rem; }
+p { color: var(--muted); margin: 0 0 1em; }
+.shield { display: grid; margin: auto; place-items: center; aspect-ratio: 1; width: min(220px, 100%);
+  border: 1px solid var(--border); border-radius: 50%; background: radial-gradient(circle, #263d25 0%, transparent 70%); }
+.shield div { display: grid; place-items: center; width: 48%; aspect-ratio: 1; background: var(--accent);
+  color: var(--background); font-weight: 800; font-size: clamp(1.7rem, 5vw, 3rem);
+  clip-path: polygon(50% 0, 94% 19%, 91% 61%, 78% 79%, 50% 100%, 22% 79%, 9% 61%, 6% 19%); }
+.modes { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+.modes article { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 24px; }
+.modes p { margin: 0; }
+.note { font-size: .9rem; margin-top: 18px; }
+.policy { max-width: 700px; padding: clamp(28px, 6vw, 64px) 0 20px; }
+.policy h1 { font-size: clamp(2rem, 6vw, 3.65rem); }
+.policy h2 { margin-top: 1.7em; }
+footer { border-top: 1px solid var(--border); }
+@media (max-width: 520px) {
+  .modes { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: 1.5fr 1fr; }
+}
